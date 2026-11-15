@@ -106,6 +106,18 @@ The installer is created under `src-tauri/target/release/bundle/nsis/`.
 - Chats, documents, and memories are stored only on your PC.
 - Messages are sent only to the provider you selected.
 
+## Linux (beta)
+
+Tested on Fedora 45 and Ubuntu 22.04 (via WSL and GitHub Actions).
+
+To run Sophia smoothly, start it with:
+
+    WEBKIT_DISABLE_COMPOSITING_MODE=1 sophia
+
+Known issues:
+- The status badge may show "Offline" even when the internet works.
+- Without the command above, the glass effect can lag.
+
 ## Licence
 
 This project is licensed under the [MIT Licence](LICENSE).
