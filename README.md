@@ -3,8 +3,12 @@
 [![Sophia](https://img.shields.io/badge/Sophia-Download-7c3aed?logo=github&logoColor=white)](https://github.com/dophongduc/Sophia/releases)
 [![Build](https://github.com/dophongduc/Sophia/actions/workflows/release.yml/badge.svg)](https://github.com/dophongduc/Sophia/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Windows](https://img.shields.io/badge/Windows-supported-0078D6?logo=windows&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-beta-FCC624?logo=linux&logoColor=black)
+![macOS](https://img.shields.io/badge/macOS-beta-000000?logo=apple&logoColor=white)
+![Tauri](https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-backend-000000?logo=rust&logoColor=white)
 
-**Version 1.2.0**
 **Version 1.2.0**
 
 Sophia is a private AI chat app for desktop. Your chats, documents, and settings stay on your computer. Your API key goes only to the AI provider you choose.
