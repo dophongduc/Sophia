@@ -1,5 +1,10 @@
 # Sophia
 
+[![Release](https://img.shields.io/github/v/release/dophongduc/Sophia?include_prereleases)](https://github.com/dophongduc/Sophia/releases)
+[![Build](https://github.com/dophongduc/Sophia/actions/workflows/release.yml/badge.svg)](https://github.com/dophongduc/Sophia/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**Version 1.2.0**
 **Version 1.2.0**
 
 Sophia is a private AI chat app for desktop. Your chats, documents, and settings stay on your computer. Your API key goes only to the AI provider you choose.
