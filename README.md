@@ -85,7 +85,11 @@ Changes in Settings take effect as you make them, but they're kept only when you
 
 ## Linux (beta)
 
+<<<<<<< HEAD
 > **Caution:** Linux support is in beta. Only Fedora 45 and Ubuntu 22.04 have been tested, and only through WSL and GitHub Actions. Other distributions may not work.
+=======
+> **Caution:** Linux support is in beta and still has some bugs. Only Fedora 45 and Ubuntu 22.04 have been tested, and only through WSL and GitHub Actions. Other distributions may not work. Please report any problems on the [Issues](../../issues) page.
+>>>>>>> a0d8cec (Add macOS build)
 
 To run Sophia smoothly, start it with:
 
@@ -97,6 +101,30 @@ Known issues:
 - The status badge may show "Offline" even when the internet works.
 - Without the command above, the glass effect can lag.
 
+<<<<<<< HEAD
+=======
+## macOS (beta)
+
+> **Caution:** macOS support is in beta. The app builds on macOS, but it hasn't been tested on a real Mac yet. Please report any problems on the [Issues](../../issues) page.
+
+Sophia is not signed by Apple yet, so macOS may say it "can't be opened" or that it "is damaged". This is a warning about the download, not a virus.
+
+To open it:
+
+1. Open the `.dmg` and drag **Sophia** into **Applications**.
+2. Open **Terminal** and run:
+
+   ```
+   xattr -cr /Applications/Sophia.app
+   ```
+
+3. Start Sophia from Applications.
+
+Or right-click **Sophia** in Applications, choose **Open**, then click **Open** in the warning dialog.
+
+Only download Sophia from this repository's [Releases](../../releases) page.
+
+>>>>>>> a0d8cec (Add macOS build)
 ## Building from source
 
 You need [Node.js](https://nodejs.org) (LTS), [Rust](https://rustup.rs), and the [Tauri prerequisites for Windows](https://tauri.app/start/prerequisites/).
