@@ -28,7 +28,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis", "appimage", "deb"],
+    "targets": ["nsis", "appimage", "deb", "rpm"],
     "category": "Productivity",
     "shortDescription": "A personal AI chat desktop app",
     "icon": [
