@@ -2,7 +2,7 @@
 
 **Version 1.2.0**
 
-Sophia is a private AI chat app for Windows. Your chats, documents, and settings stay on your computer. Your API key goes only to the AI provider you choose.
+Sophia is a private AI chat app for desktop. Your chats, documents, and settings stay on your computer. Your API key goes only to the AI provider you choose.
 
 ## Features
 
@@ -14,7 +14,7 @@ Sophia is a private AI chat app for Windows. Your chats, documents, and settings
 - **Canvas**: a side panel for documents, code, and JSON. Code of 15 lines or more opens there automatically. You can edit with the pen button, copy, and turn the Canvas off.
 - **Inline widgets**: counters, checklists, tables, and small forms inside replies.
 - **Ceramic**: matrix maths, root finding, integration, and data tools for CSV and JSON.
-- **Novaeangliae**: a local memory vault. Finished chats are saved on your PC, and relevant past answers come back when you ask something new.
+- **Novaeangliae**: a local memory vault. Finished chats are saved on your computer, and relevant past answers come back when you ask something new.
 - **Import** conversations from ChatGPT, Claude, and Gemini exports.
 - **Export** a chat as Markdown or JSON.
 
@@ -33,7 +33,7 @@ Open Settings with the gear icon at the bottom left. It has five tabs.
 
 ### API
 - **Provider**: OpenRouter, Google AI Studio, OpenAI, Anthropic, NVIDIA, or Custom.
-- **API key**: stored in the Windows Credential Manager. Use the eye icon to show or hide it.
+- **API key**: stored in your operating system's keychain, not in a file. Use the eye icon to show or hide it.
 - **Model**: the models for the chosen provider. You can also choose the model from the message bar.
 - **Custom endpoint**: for the Custom provider, enter the address of your own API.
 
@@ -55,16 +55,19 @@ Open Settings with the gear icon at the bottom left. It has five tabs.
 
 ## Requirements
 
-Sophia runs on a Windows PC or laptop:
+Sophia runs on these systems:
 
-- **Operating system**: Windows 10 (version 1809 or later) or Windows 11
-- **Processor**: 64-bit (x64)
-- **Memory**: 4 GB RAM or more
-- **Disk space**: about 200 MB for the app, plus space for your chats
-- **Microsoft Edge WebView2 Runtime**: most Windows 10 and 11 PCs already have it. The installer adds it if it's missing.
-- **Internet connection**: needed only to talk to your AI provider
+- **Windows**: Windows 10 (version 1809 or later) or Windows 11, 64-bit (x64).
+- **Linux**: see the Linux section below.
+- **macOS**: see the macOS section below.
+- **Memory**: 4 GB RAM or more.
+- **Disk space**: about 200 MB for the app, plus space for your chats.
+- **Windows only**: Microsoft Edge WebView2 Runtime. Most Windows 10 and 11 PCs already have it, and the installer adds it if it's missing.
+- **Internet connection**: needed only to talk to your AI provider.
 
 ## Installation
+
+### Windows
 
 1. Download the latest `Sophia_x.y.z_x64-setup.exe` from the [Releases](../../releases) page.
 2. Run the installer. It uses NSIS, so it's a standard Windows setup: choose a folder, then click **Install**.
@@ -72,24 +75,14 @@ Sophia runs on a Windows PC or laptop:
 
 Windows SmartScreen may warn about an app it doesn't recognise. Choose **More info**, then **Run anyway**, if you trust the file you downloaded.
 
-## Setting up your API key
-
-1. Open Sophia and click the **Settings** icon at the bottom left.
-2. Go to **API**.
-3. Choose a **Provider**, then paste your API key into the **API key** box.
-4. Choose a model, then click **Save**.
-
-Your key is stored in the Windows Credential Manager, not in a file. Get a key from your provider's website, for example openrouter.ai, aistudio.google.com, platform.openai.com, console.anthropic.com, or build.nvidia.com.
-
-Changes in Settings take effect as you make them, but they're kept only when you click **Save**. Closing Settings without saving restores the last saved values.
-
-## Linux (beta)
-
-
-> **Caution:** Linux support is in beta. Only Fedora 45 and Ubuntu 22.04 have been tested, and only through WSL and GitHub Actions. Other distributions may not work.
+### Linux (beta)
 
 > **Caution:** Linux support is in beta and still has some bugs. Only Fedora 45 and Ubuntu 22.04 have been tested, and only through WSL and GitHub Actions. Other distributions may not work. Please report any problems on the [Issues](../../issues) page.
- a0d8cec (Add macOS build)
+
+Download from the [Releases](../../releases) page:
+- **Fedora**: the `.rpm` file. Install with `sudo dnf install ./Sophia-*.rpm`.
+- **Debian and Ubuntu**: the `.deb` file. Install with `sudo apt install ./Sophia_*.deb`.
+- **Any distribution**: the `.AppImage` file. Make it executable with `chmod +x Sophia_*.AppImage`, then run it.
 
 To run Sophia smoothly, start it with:
 
@@ -101,13 +94,11 @@ Known issues:
 - The status badge may show "Offline" even when the internet works.
 - Without the command above, the glass effect can lag.
 
-
-
-## macOS (beta)
+### macOS (beta)
 
 > **Caution:** macOS support is in beta. The app builds on macOS, but it hasn't been tested on a real Mac yet. Please report any problems on the [Issues](../../issues) page.
 
-Sophia is not signed by Apple yet, so macOS may say it "can't be opened" or that it "is damaged". This is a warning about the download, not a virus.
+Download the `.dmg` from the [Releases](../../releases) page. Sophia is not signed by Apple yet, so macOS may say it "can't be opened" or that it "is damaged". This is a warning about the download, not a virus.
 
 To open it:
 
@@ -124,27 +115,38 @@ Or right-click **Sophia** in Applications, choose **Open**, then click **Open** 
 
 Only download Sophia from this repository's [Releases](../../releases) page.
 
+## Setting up your API key
+
+1. Open Sophia and click the **Settings** icon at the bottom left.
+2. Go to **API**.
+3. Choose a **Provider**, then paste your API key into the **API key** box.
+4. Choose a model, then click **Save**.
+
+Get a key from your provider's website, for example openrouter.ai, aistudio.google.com, platform.openai.com, console.anthropic.com, or build.nvidia.com.
+
+On Windows, keys are stored in the Windows Credential Manager. On Linux and macOS, keys are stored in the system keyring.
+
 ## Building from source
 
-You need [Node.js](https://nodejs.org) (LTS), [Rust](https://rustup.rs), and the [Tauri prerequisites for Windows](https://tauri.app/start/prerequisites/).
+You need [Node.js](https://nodejs.org) (LTS), [Rust](https://rustup.rs), and the Tauri prerequisites for your system (see [tauri.app/start/prerequisites](https://tauri.app/start/prerequisites/)).
 
 ```
 npm install
 npm run tauri dev
 ```
 
-To build the NSIS installer:
+To build the installer for your system:
 
 ```
 npm run tauri build
 ```
 
-The installer is created under `src-tauri/target/release/bundle/nsis/`.
+The installer is created under `src-tauri/target/release/bundle/`.
 
 ## Privacy
 
-- API keys are stored in the Windows Credential Manager.
-- Chats, documents, and memories are stored only on your PC.
+- API keys are stored in your system's keychain, not in a file.
+- Chats, documents, and memories are stored only on your computer.
 - Messages are sent only to the provider you selected.
 
 ## Licence
