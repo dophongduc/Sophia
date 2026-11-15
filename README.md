@@ -83,6 +83,20 @@ Your key is stored in the Windows Credential Manager, not in a file. Get a key f
 
 Changes in Settings take effect as you make them, but they're kept only when you click **Save**. Closing Settings without saving restores the last saved values.
 
+## Linux (beta)
+
+> **Caution:** Linux support is in beta. Only Fedora 45 and Ubuntu 22.04 have been tested, and only through WSL and GitHub Actions. Other distributions may not work.
+
+To run Sophia smoothly, start it with:
+
+```
+WEBKIT_DISABLE_COMPOSITING_MODE=1 sophia
+```
+
+Known issues:
+- The status badge may show "Offline" even when the internet works.
+- Without the command above, the glass effect can lag.
+
 ## Building from source
 
 You need [Node.js](https://nodejs.org) (LTS), [Rust](https://rustup.rs), and the [Tauri prerequisites for Windows](https://tauri.app/start/prerequisites/).
@@ -105,18 +119,6 @@ The installer is created under `src-tauri/target/release/bundle/nsis/`.
 - API keys are stored in the Windows Credential Manager.
 - Chats, documents, and memories are stored only on your PC.
 - Messages are sent only to the provider you selected.
-
-## Linux (beta)
-
-Tested on Fedora 45 and Ubuntu 22.04 (via WSL and GitHub Actions).
-
-To run Sophia smoothly, start it with:
-
-    WEBKIT_DISABLE_COMPOSITING_MODE=1 sophia
-
-Known issues:
-- The status badge may show "Offline" even when the internet works.
-- Without the command above, the glass effect can lag.
 
 ## Licence
 
