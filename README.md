@@ -112,4 +112,10 @@ This project is licensed under the [MIT Licence](LICENSE).
 
 ## Credits
 
+**Architect and maintainer:** [dophongduc](https://github.com/dophongduc)
+
+Sophia was designed and directed by dophongduc. The app's product decisions, visual design, testing, and release work were done by dophongduc, who also maintains the repository.
+
+**Implementation:** written with Claude, an AI assistant made by Anthropic. Claude helped write most of the code in `index.html` and the Rust files, and helped draft this README. Every change was reviewed and tested by dophongduc before it was released.
+
 App icon: [Free Whale Emoji Icon | Flat Icon](https://iconscout.com/icon/whale-3d-emoji-4459920) by [Fluent Emoji <> Microsoft](https://iconscout.com/contributors/fluent-emoji), used under the MIT licence.
