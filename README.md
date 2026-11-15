@@ -87,7 +87,7 @@ Changes in Settings take effect as you make them, but they're kept only when you
 
 
 > **Caution:** Linux support is in beta. Only Fedora 45 and Ubuntu 22.04 have been tested, and only through WSL and GitHub Actions. Other distributions may not work.
-=======
+
 > **Caution:** Linux support is in beta and still has some bugs. Only Fedora 45 and Ubuntu 22.04 have been tested, and only through WSL and GitHub Actions. Other distributions may not work. Please report any problems on the [Issues](../../issues) page.
  a0d8cec (Add macOS build)
 
