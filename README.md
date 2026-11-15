@@ -158,6 +158,17 @@ The installer is created under `src-tauri/target/release/bundle/`.
 - Chats, documents, and memories are stored only on your computer.
 - Messages are sent only to the provider you selected.
 
+## Contact and support
+
+Thanks for using Sophia. Here's where to go for help:
+
+- **Bugs and feature requests:** open an [issue](../../issues). Include your operating system, Sophia's version, and the steps to reproduce the problem.
+- **Questions and ideas:** start a discussion on the [Issues](../../issues) page, so others can find the answer too.
+- **Security problems:** please don't post them publicly. Email **sophiadeveloper@tutanota.com** with the subject "Security: Sophia" and a description of the issue. I'll reply as soon as I can.
+- **Other private matters:** email **sophiadeveloper@tutanota.com**.
+
+Sophia is a personal project, so replies may take a few days.
+
 ## Licence
 
 This project is licensed under the [MIT Licence](LICENSE).
