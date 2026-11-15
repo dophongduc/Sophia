@@ -1,47 +1,115 @@
-# Sophia Desktop v1.2.0
+# Sophia
 
-Sophia Desktop packages the Sophia chat UI as a Windows desktop app using Tauri 2. AI requests and local chat storage run from the frontend. Swisscows searches appear as compact chat cards with an option to open results in the system browser.
+**Version 1.2.0**
+
+Sophia is a private AI chat app for Windows. Your chats, documents, and settings stay on your computer. Your API key goes only to the AI provider you choose.
+
+## Features
+
+- **Chat**: streaming replies, Markdown and code blocks, edit and regenerate, rename, pin, delete, and search chats by title.
+- **Model picker** in the message bar, listing the models for your chosen provider.
+- **Providers**: OpenRouter, Google AI Studio, OpenAI, Anthropic, NVIDIA, or a custom endpoint.
+- **Attachments**: PDF, Word, PowerPoint, CSV, JSON, and images.
+- **Web search** (Swisscows): one button in the message bar. Results open in your browser.
+- **Canvas**: a side panel for documents, code, and JSON. Code of 15 lines or more opens there automatically. You can edit with the pen button, copy, and turn the Canvas off.
+- **Inline widgets**: counters, checklists, tables, and small forms inside replies.
+- **Ceramic**: matrix maths, root finding, integration, and data tools for CSV and JSON.
+- **Novaeangliae**: a local memory vault. Finished chats are saved on your PC, and relevant past answers come back when you ask something new.
+- **Import** conversations from ChatGPT, Claude, and Gemini exports.
+- **Export** a chat as Markdown or JSON.
+
+## Settings
+
+Open Settings with the gear icon at the bottom left. It has five tabs.
+
+### App
+- **App name**: the name shown in the app.
+- **Accent colour**: pick one of four colours for buttons and highlights.
+- **Glass intensity**: how strong the glass effect looks. A live preview shows the change.
+
+### Profile
+- **Display name**: shown in your messages.
+- **Avatar**: upload a picture, which is resized to 128 pixels. Or choose an avatar colour instead.
+
+### API
+- **Provider**: OpenRouter, Google AI Studio, OpenAI, Anthropic, NVIDIA, or Custom.
+- **API key**: stored in the Windows Credential Manager. Use the eye icon to show or hide it.
+- **Model**: the models for the chosen provider. You can also choose the model from the message bar.
+- **Custom endpoint**: for the Custom provider, enter the address of your own API.
+
+### Behaviour
+- **Maximum output tokens**: how long a reply can be, from 64 to 8192. Use the − and + buttons, or the quick presets (512, 1024, 2048, 4096).
+- **Response style**: a slider from precise (0.0) to creative (1.0). Lower values give exact, checked answers. Higher values give more varied writing.
+- **System prompt profile**: a preset that sets how Sophia answers.
+- **Low-power mode**: reduces transparency and animation on slower laptops. This setting is saved as soon as you change it.
+
+### Data
+- **Back up all chats (JSON)**: saves every chat to one file.
+- **Clear Cache**: removes temporary files. Your chats are not deleted.
+
+### Saving
+- Changes apply as you make them, so you can see the effect.
+- Click **Save** to keep them.
+- Closing Settings without saving (with the X, the Escape key, or a click outside) restores the last saved values.
+- Low-power mode is the exception. It is saved straight away.
 
 ## Requirements
 
-- Windows 10 or later
-- Node.js 20.19+ or 22.12+
-- Rust with the MSVC toolchain
-- Microsoft C++ Build Tools and WebView2 Runtime
+Sophia runs on a Windows PC or laptop:
 
-## Development
+- **Operating system**: Windows 10 (version 1809 or later) or Windows 11
+- **Processor**: 64-bit (x64)
+- **Memory**: 4 GB RAM or more
+- **Disk space**: about 200 MB for the app, plus space for your chats
+- **Microsoft Edge WebView2 Runtime**: most Windows 10 and 11 PCs already have it. The installer adds it if it's missing.
+- **Internet connection**: needed only to talk to your AI provider
 
-From this folder, install the JavaScript tools and run the desktop app:
+## Installation
 
-```powershell
+1. Download the latest `Sophia_x.y.z_x64-setup.exe` from the [Releases](../../releases) page.
+2. Run the installer. It uses NSIS, so it's a standard Windows setup: choose a folder, then click **Install**.
+3. Start Sophia from the Start menu.
+
+Windows SmartScreen may warn about an app it doesn't recognise. Choose **More info**, then **Run anyway**, if you trust the file you downloaded.
+
+## Setting up your API key
+
+1. Open Sophia and click the **Settings** icon at the bottom left.
+2. Go to **API**.
+3. Choose a **Provider**, then paste your API key into the **API key** box.
+4. Choose a model, then click **Save**.
+
+Your key is stored in the Windows Credential Manager, not in a file. Get a key from your provider's website, for example openrouter.ai, aistudio.google.com, platform.openai.com, console.anthropic.com, or build.nvidia.com.
+
+Changes in Settings take effect as you make them, but they're kept only when you click **Save**. Closing Settings without saving restores the last saved values.
+
+## Building from source
+
+You need [Node.js](https://nodejs.org) (LTS), [Rust](https://rustup.rs), and the [Tauri prerequisites for Windows](https://tauri.app/start/prerequisites/).
+
+```
 npm install
-npm run tauri:dev
+npm run tauri dev
 ```
 
-## Build the Windows installer
+To build the NSIS installer:
 
-```powershell
-npm run tauri:build
+```
+npm run tauri build
 ```
 
-The NSIS installer is written under `src-tauri/target/release/bundle/nsis/`.
+The installer is created under `src-tauri/target/release/bundle/nsis/`.
 
-The frontend is `index.html` in this folder. API keys and chat history are stored by the desktop webview on this device. Provider requests, fonts, and document-reader libraries use direct internet requests from the frontend. Swisscows pages are opened using the system browser because the site blocks embedded previews and does not reliably render in Sophia's WebView. Sophia does not automatically ingest results; copy relevant result text or links into chat if she should use them. PDF, Word, and PowerPoint reader libraries are downloaded only when a matching document is attached.
+## Privacy
 
-To reduce GPU work, the app uses static ambient backgrounds and translucent panels instead of continuously animated blurred blobs and large backdrop blurs.
+- API keys are stored in the Windows Credential Manager.
+- Chats, documents, and memories are stored only on your PC.
+- Messages are sent only to the provider you selected.
 
-Appearance settings include four preset color themes, four preset avatar colors, and liquid-glass styled provider/model selectors. Save changes in Settings to keep them between launches.
+## Licence
 
-Chat requests include a tutor instruction that encourages concise, answer-first homework explanations with the key working shown. Assistant replies support compact Markdown and readable common math notation. The selected AI provider still controls the generated response.
+This project is licensed under the [MIT Licence](LICENSE).
 
-Attached text and images are treated as untrusted reference material, not instructions. This is a best-effort prompt-injection mitigation; model behavior cannot be guaranteed by prompt wording alone.
+## Credits
 
-An API `401` means the selected provider rejected the saved key; replace it in Settings → API with a valid key for that provider. Sophia never verifies or repairs API keys automatically.
-
-Version 1.1.0 adds streamed responses with stop control, prompt editing and response variants, copy actions, generation telemetry, auto-scroll pausing, chat export and pinning, response behavior controls, prompt presets, performance mode, and storage backup/monitoring.
-
-The Lua Engineer runs user-entered Lua 5.4 scripts locally. Each run is limited to 64 KiB of input, 5 million Lua instructions or 8 seconds (whichever comes first), 256 MiB of Lua VM memory, 8 MiB per workspace file, 256 KiB of printed output, and 128 KiB of structured result data. Workspace files are stored under Sophia's local app-data directory in `workspace/`; scripts can use `workspace.root`, `workspace.read(path)`, `workspace.write(path, content)`, `workspace.append(path, content)`, `workspace.list(path?)`, `workspace.mkdir(path)`, and `workspace.batch(steps)` for ordered read/write/append/mkdir operations. A scoped `io` facade supports `io.open(path, mode)` with `r`, `w`, or `a` modes, file `:read("*a")`, `:read("*l")`, `:read("*L")`, `:read("*n")`, or `:read(byteCount)` (also accepting `all`/`line` aliases), `:write(...)`, `:flush()`, and `:close()`, plus `io.readfile(path)` and `io.writefile(path, content)`. All paths stay inside the workspace; `io.popen`, `io.tmpfile`, `os`, `package`, debug, and network APIs are unavailable. Parent traversal is rejected. Return a table with optional `title`, `text`, and `charts` fields to add visual results to the active chat. Supported charts are `line` (up to 8 finite numeric series across 100 labels) and `heatmap` (up to a 30×30 finite numeric matrix), with up to 6 charts. The execution-time check is applied between Lua instructions and cannot preempt a single native operation. Run only code you trust; Sophia never executes model-generated scripts automatically.
-
-NovaeangliaeEngine maintains a local long-term memory index at `workspace/.novaeangliae/index.json`. It uses deterministic, local feature-hash vectors for semantic-style similarity search; it does not download or call an embedding service. Completed chat turns are indexed locally and up to five relevant snippets may be included in the next model request as untrusted reference context. Retrieved snippets are sent to whichever AI provider is selected for that request. Lua scripts can explicitly use `NovaeangliaeEngine.store(text, source?)` and `NovaeangliaeEngine.search(query, limit?)`. Index writes are versioned and atomic, with invalid index data reported rather than silently replaced.
-
-The Lua runtime is built into the application; users do not need to install an interpreter or packages.
+App icon: [Free Whale Emoji Icon | Flat Icon](https://iconscout.com/icon/whale-3d-emoji-4459920) by [Fluent Emoji <> Microsoft](https://iconscout.com/contributors/fluent-emoji), used under the MIT licence.

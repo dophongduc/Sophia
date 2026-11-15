@@ -814,22 +814,7 @@
     z-index: 50;
   }
   #settingsOverlay.open{ display:flex; }
-  .lua-chat-title{ margin:12px 0 8px; color:var(--ink); font-size:15px; }
-  .lua-chat-text{ margin:0 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; }
-  .lua-chart{ margin:12px 0; padding:14px; border:1px solid var(--glass-border); border-radius:12px; background:rgba(0,0,0,0.2); }
-  .lua-chart h4{ margin:0 0 10px; color:var(--ink); font-size:13px; font-weight:600; }
-  .lua-chart svg{ display:block; width:100%; height:auto; overflow:visible; }
-  .lua-chart .chart-label{ fill:var(--ink-faint); font:11px system-ui,sans-serif; }
-  .lua-chart-legend{ display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:8px; color:var(--ink-dim); font-size:11px; }
-  .lua-chart-legend span{ display:inline-flex; align-items:center; gap:6px; }
-  .lua-chart-legend i{ width:9px; height:9px; border-radius:50%; }
-  .lua-heatmap{ display:grid; gap:3px; overflow:auto; }
-  .lua-heatmap-cell{ min-width:12px; min-height:14px; border-radius:3px; }
   @media (max-width:700px){
-    #luaOverlay{ padding:10px; }
-    #luaPanel{ max-height:calc(100% - 20px); }
-    .lua-head,.lua-body{ padding:16px; }
-    .lua-result-grid{ grid-template-columns:1fr; }
   }
   html.low-power *,
   html.low-power *::before,
@@ -1970,9 +1955,9 @@
   .memory-foot{ padding:12px 22px; border-top:1px solid var(--glass-border); }
   #memoryStatus{ color:var(--ink-faint); font-size:11px; }
   #memoryMoreBtn[disabled],#memoryRefreshBtn[disabled]{ opacity:0.6; cursor:wait; }
-  /* ---------- Lua and Novaeangliae panels: same style as Settings ---------- */
+  /* ---------- Novaeangliae panel: same style as Settings ---------- */
   /* Overlay blurs in (no opacity fade on the glass), the glass panel rises into place. */
-  #luaOverlay, #memoryOverlay{
+  #memoryOverlay{
     display: flex;
     visibility: hidden;
     pointer-events: none;
@@ -1981,7 +1966,7 @@
     -webkit-backdrop-filter: blur(0px);
     transition: background 0.25s ease, backdrop-filter 0.25s ease, visibility 0s linear 0.25s;
   }
-  #luaOverlay.open, #memoryOverlay.open{
+  #memoryOverlay.open{
     visibility: visible;
     pointer-events: auto;
     background: rgba(8,9,14,0.45);
@@ -1989,7 +1974,7 @@
     -webkit-backdrop-filter: blur(8px);
     transition: background 0.25s ease, backdrop-filter 0.25s ease, visibility 0s;
   }
-  #luaPanel, #memoryPanel{
+  #memoryPanel{
     background: linear-gradient(165deg, rgba(30,33,48,0.72), rgba(14,16,25,0.82));
     backdrop-filter: blur(32px) saturate(170%);
     -webkit-backdrop-filter: blur(32px) saturate(170%);
@@ -2001,18 +1986,15 @@
     transform: translateY(14px) scale(0.97);
     transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1);
   }
-  #luaOverlay.open #luaPanel,
   #memoryOverlay.open #memoryPanel{ transform: none; }
-
-  html.low-power #luaOverlay, html.low-power #luaOverlay.open,
   html.low-power #memoryOverlay, html.low-power #memoryOverlay.open,
-  html.low-power #luaPanel, html.low-power #memoryPanel{
+  html.low-power #memoryPanel{
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
   @media (prefers-reduced-transparency: reduce){
-    #luaOverlay.open, #memoryOverlay.open{ background: rgba(8,9,14,0.85); backdrop-filter: none; -webkit-backdrop-filter: none; }
-    #luaPanel, #memoryPanel{ background: #181a26; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #memoryOverlay.open{ background: rgba(8,9,14,0.85); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #memoryPanel{ background: #181a26; backdrop-filter: none; -webkit-backdrop-filter: none; }
   }
 
   /* ---------- Dropdowns: the original select keeps the value; a glass list is shown ---------- */
@@ -6142,110 +6124,6 @@ window.SophiaStore = SophiaStore;
     return blocks.join('');
   }
 
-  function appendLuaCharts(container, charts){
-    if (!Array.isArray(charts) || charts.length > 6) return;
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const makeSvgElement = (name, attributes = {}) => {
-      const element = document.createElementNS(svgNS, name);
-      Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, String(value)));
-      return element;
-    };
-    const chartColors = ['#8fb8ff', '#ffad7a', '#b69cff', '#6ed6b0', '#ff7b96', '#f0d477', '#65c9de', '#d2a6ff'];
-    charts.forEach(chart => {
-      if (!chart || typeof chart !== 'object' || typeof chart.type !== 'string') return;
-      const card = document.createElement('section');
-      card.className = 'lua-chart';
-      const heading = document.createElement('h4');
-      heading.textContent = typeof chart.title === 'string' ? chart.title.slice(0, 200) : (chart.type === 'line' ? 'Line chart' : 'Heatmap');
-      card.appendChild(heading);
-      if (chart.type === 'line' && Array.isArray(chart.labels) && chart.labels.length > 0 && chart.labels.length <= 100 &&
-          Array.isArray(chart.series) && chart.series.length > 0 && chart.series.length <= 8){
-        const series = chart.series.filter(item =>
-          item && Array.isArray(item.values) && item.values.length === chart.labels.length &&
-          item.values.every(value => typeof value === 'number' && Number.isFinite(value))
-        );
-        if (!series.length) return;
-        const allValues = series.flatMap(item => item.values);
-        const min = Math.min(...allValues);
-        const max = Math.max(...allValues);
-        const range = max - min || 1;
-        const width = 640, height = 260, left = 42, right = 12, top = 14, bottom = 38;
-        const plotWidth = width - left - right, plotHeight = height - top - bottom;
-        const svg = makeSvgElement('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': heading.textContent });
-        [0, 0.5, 1].forEach(fraction => {
-          const y = top + fraction * plotHeight;
-          svg.appendChild(makeSvgElement('line', { x1: left, y1: y, x2: width - right, y2: y, stroke: 'rgba(255,255,255,.14)' }));
-          const label = makeSvgElement('text', { x: left - 7, y: y + 4, 'text-anchor': 'end', class: 'chart-label' });
-          label.textContent = (max - fraction * range).toPrecision(4).replace(/\.?0+$/, '');
-          svg.appendChild(label);
-        });
-        const labelStep = Math.max(1, Math.ceil(chart.labels.length / 8));
-        chart.labels.forEach((value, index) => {
-          if (index % labelStep !== 0 && index !== chart.labels.length - 1) return;
-          const x = left + (chart.labels.length === 1 ? plotWidth / 2 : index * plotWidth / (chart.labels.length - 1));
-          const label = makeSvgElement('text', { x, y: height - 12, 'text-anchor': 'middle', class: 'chart-label' });
-          label.textContent = String(value).slice(0, 100);
-          svg.appendChild(label);
-        });
-        series.forEach((item, index) => {
-          const color = chartColors[index % chartColors.length];
-          const points = item.values.map((value, pointIndex) => {
-            const x = left + (item.values.length === 1 ? plotWidth / 2 : pointIndex * plotWidth / (item.values.length - 1));
-            const y = top + (max - value) * plotHeight / range;
-            return `${x},${y}`;
-          }).join(' ');
-          svg.appendChild(makeSvgElement('polyline', { points, fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-          item.values.forEach((value, pointIndex) => {
-            const x = left + (item.values.length === 1 ? plotWidth / 2 : pointIndex * plotWidth / (item.values.length - 1));
-            const y = top + (max - value) * plotHeight / range;
-            svg.appendChild(makeSvgElement('circle', { cx: x, cy: y, r: 3.5, fill: color }));
-          });
-        });
-        card.appendChild(svg);
-        const legend = document.createElement('div');
-        legend.className = 'lua-chart-legend';
-        series.forEach((item, index) => {
-          const entry = document.createElement('span');
-          const marker = document.createElement('i');
-          marker.style.backgroundColor = chartColors[index % chartColors.length];
-          const label = document.createElement('span');
-          label.textContent = typeof item.name === 'string' ? item.name.slice(0, 100) : `Series ${index + 1}`;
-          entry.append(marker, label);
-          legend.appendChild(entry);
-        });
-        card.appendChild(legend);
-      } else if (chart.type === 'heatmap' && Array.isArray(chart.values) && chart.values.length > 0 && chart.values.length <= 30){
-        const rows = chart.values;
-        const columns = Array.isArray(rows[0]) ? rows[0].length : 0;
-        if (!columns || columns > 30 || rows.some(row =>
-          !Array.isArray(row) || row.length !== columns || row.some(value => typeof value !== 'number' || !Number.isFinite(value))
-        )) return;
-        const values = rows.flat();
-        const min = Math.min(...values), max = Math.max(...values), range = max - min || 1;
-        const grid = document.createElement('div');
-        grid.className = 'lua-heatmap';
-        grid.style.gridTemplateColumns = `repeat(${columns}, minmax(12px, 1fr))`;
-        rows.forEach((row, rowIndex) => row.forEach((value, columnIndex) => {
-          const cell = document.createElement('div');
-          const fraction = (value - min) / range;
-          const red = Math.round(56 + 194 * fraction);
-          const green = Math.round(104 + 40 * (1 - Math.abs(fraction - 0.5) * 2));
-          const blue = Math.round(210 - 135 * fraction);
-          cell.className = 'lua-heatmap-cell';
-          cell.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
-          cell.title = `Row ${rowIndex + 1}, column ${columnIndex + 1}: ${value}`;
-          cell.setAttribute('role', 'img');
-          cell.setAttribute('aria-label', cell.title);
-          grid.appendChild(cell);
-        }));
-        card.appendChild(grid);
-      } else {
-        return;
-      }
-      container.appendChild(card);
-    });
-  }
-
   // Your badge shows the avatar photo from Settings, or the first letter of your name.
   function applyUserBadge(badge) {
     let saved = {};
@@ -6285,12 +6163,11 @@ window.SophiaStore = SophiaStore;
     bubble.appendChild(content);
     if (role === 'assistant' && options.resultTitle){
       const title = document.createElement('h3');
-      title.className = 'lua-chat-title';
+      title.className = 'chat-title';
       title.textContent = String(options.resultTitle).slice(0, 200);
       content.prepend(title);
     }
     if (role === 'assistant' && options.charts){
-      appendLuaCharts(bubble, options.charts);
     }
     if (role === 'assistant' && options.generationError){
       const errorNotice = document.createElement('div');
