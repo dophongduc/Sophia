@@ -1,13 +1,8 @@
 # Sophia
 
-[![Sophia](https://img.shields.io/badge/Sophia-Download-7c3aed?logo=github&logoColor=white)](https://github.com/dophongduc/Sophia/releases)
+[![Release](https://img.shields.io/github/v/release/dophongduc/Sophia?include_prereleases)](https://github.com/dophongduc/Sophia/releases)
 [![Build](https://github.com/dophongduc/Sophia/actions/workflows/release.yml/badge.svg)](https://github.com/dophongduc/Sophia/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Windows](https://img.shields.io/badge/Windows-supported-0078D6?logo=windows&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-beta-FCC624?logo=linux&logoColor=black)
-![macOS](https://img.shields.io/badge/macOS-beta-000000?logo=apple&logoColor=white)
-![Tauri](https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-backend-000000?logo=rust&logoColor=white)
 
 **Version 1.2.0**
 
@@ -69,12 +64,21 @@ Sophia runs on these systems:
 - **Windows**: Windows 10 (version 1809 or later) or Windows 11, 64-bit (x64).
 - **Linux**: see the Linux section below.
 - **macOS**: see the macOS section below.
-- **Memory**: 4 GB RAM or more.
-- **Disk space**: about 200 MB for the app, plus space for your chats.
+- **Memory**: 1 GB RAM minimum, 2 GB recommended.
+- **Disk space**: about 10 MB for the app, plus space for your chats.
 - **Windows only**: Microsoft Edge WebView2 Runtime. Most Windows 10 and 11 PCs already have it, and the installer adds it if it's missing.
 - **Internet connection**: needed only to talk to your AI provider.
 
 ## Installation
+
+### Downloads
+
+| File | Size | For |
+|------|------|-----|
+| `Sophia_x.y.z_x64-setup.exe` | about 2 MB | Windows |
+| `.deb` or `.rpm` | about 5 MB | Ubuntu, Debian, Fedora |
+| `.AppImage` | about 80 MB | Any Linux (bundles its own libraries) |
+| `.dmg` | see the release page | macOS |
 
 ### Windows
 
