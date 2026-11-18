@@ -10,6 +10,7 @@ Sophia is a private AI chat app for Windows. Your chats, documents, and settings
 - **Model picker** in the message bar, listing the models for your chosen provider.
 - **Providers**: OpenRouter, Google AI Studio, OpenAI, Anthropic, NVIDIA, or a custom endpoint.
 - **Attachments**: PDF, Word, PowerPoint, CSV, JSON, and images.
+- **Voice input**: the mic button beside Send records your voice and types what you said into the message bar. Click it again to stop, or press Escape to cancel. Recordings can be up to 2 minutes. Transcription uses your OpenAI, Google AI Studio, or OpenRouter key: Sophia tries the provider you chat with first, then any other saved key. The audio goes only to that provider. Windows must allow desktop apps to use the microphone.
 - **Web search** (Swisscows): one button in the message bar. Results open in your browser.
 - **Canvas**: a side panel for documents, code, and JSON. Code of 15 lines or more opens there automatically. You can edit with the pen button, copy, and turn the Canvas off.
 - **Inline widgets**: counters, checklists, tables, and small forms inside replies.
