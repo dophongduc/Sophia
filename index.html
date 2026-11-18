@@ -12049,18 +12049,27 @@ function NumericEngine() {
     }
   }
 
+  // Voice messages replace the footer status for a while, then the last non-voice status comes back.
+  let shownStatus = null;
+  let baseStatus = '';
+  let baseStatusError = false;
   function showStatus(text, isError){
     const status = document.getElementById('storageStatus');
     if (!status) return;
     clearTimeout(statusTimer);
-    const before = status.textContent;
-    const beforeError = status.classList.contains('error');
+    if (shownStatus === null || status.textContent !== shownStatus){
+      baseStatus = status.textContent;
+      baseStatusError = status.classList.contains('error');
+    }
+    shownStatus = text;
     status.textContent = text;
     status.classList.toggle('error', !!isError);
     statusTimer = setTimeout(() => {
-      if (status.textContent !== text) return;
-      status.textContent = before;
-      status.classList.toggle('error', beforeError);
+      if (status.textContent === shownStatus){
+        status.textContent = baseStatus;
+        status.classList.toggle('error', baseStatusError);
+      }
+      shownStatus = null;
     }, 7000);
   }
 
